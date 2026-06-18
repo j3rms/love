@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To My Always</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap");
+
+    :root {
+      --ivory: #fffaf1;
+      --cream: #f8ecd9;
+      --blush: #f7c8ce;
+      --rose: #d96f86;
+      --deep-rose: #9f405d;
+      --mauve: #7e5a6a;
+      --sage: #9daa91;
+      --gold: #c69b57;
+      --ink: #4b3137;
+      --soft-ink: #745862;
+      --glass: rgba(255, 250, 245, 0.68);
+      --shadow: 0 22px 60px rgba(131, 66, 82, 0.18);
+      --small-shadow: 0 14px 34px rgba(135, 77, 90, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Poppins", Arial, sans-serif;
+      line-height: 1.7;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(247, 200, 206, 0.55) 0 120px, transparent 260px),
+        radial-gradient(circle at 92% 10%, rgba(198, 155, 87, 0.22) 0 120px, transparent 270px),
+        radial-gradient(circle at 82% 82%, rgba(157, 170, 145, 0.24) 0 140px, transparent 300px),
+        linear-gradient(135deg, var(--ivory), #fff3f0 45%, var(--cream));
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      z-index: -2;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 999px;
+      filter: blur(12px);
+      opacity: 0.5;
+      animation: glowDrift 14s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    body::before {
+      top: 18%;
+      left: -7rem;
+      background: rgba(247, 200, 206, 0.5);
+    }
+
+    body::after {
+      right: -8rem;
+      bottom: 12%;
+      background: rgba(198, 155, 87, 0.28);
+      animation-delay: -6s;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    section {
+      position: relative;
+      padding: 4.5rem 1.15rem;
+    }
+
+    .section-inner {
+      width: min(100%, 1100px);
+      margin: 0 auto;
+    }
+
+    .section-kicker {
+      margin: 0 0 0.4rem;
+      color: var(--rose);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 11vw, 4rem);
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .section-copy {
+      max-width: 42rem;
+      margin: 1rem 0 0;
+      color: var(--soft-ink);
+      font-size: 1rem;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.15rem;
+      text-align: center;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 1rem;
+      z-index: -1;
+      border: 1px solid rgba(198, 155, 87, 0.28);
+      border-radius: 2rem;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.12)),
+        radial-gradient(circle at 50% 0%, rgba(247, 200, 206, 0.32), transparent 55%);
+      box-shadow: inset 0 0 70px rgba(255, 255, 255, 0.46);
+    }
+
+    .hero-content {
+      width: min(100%, 780px);
+      padding: 2rem 0.65rem;
+      animation: heroRise 1.1s ease both;
+    }
+
+    .hero h1 {
+      margin: 0 0 1.35rem;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(4.2rem, 20vw, 8.5rem);
+      font-weight: 400;
+      line-height: 0.95;
+      color: var(--deep-rose);
+      text-shadow: 0 10px 30px rgba(159, 64, 93, 0.22);
+    }
+
+    .hero p {
+      max-width: 41rem;
+      margin: 0 auto;
+      color: var(--soft-ink);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.05rem, 4.8vw, 1.55rem);
+      line-height: 1.65;
+    }
+
+    .hero p + p {
+      margin-top: 1rem;
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .story-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 3.4rem;
+      margin-top: 2.2rem;
+      padding: 0.95rem 1.45rem;
+      border: 1px solid rgba(198, 155, 87, 0.44);
+      border-radius: 999px;
+      color: #fffdf8;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--deep-rose), var(--rose) 55%, #d7a75e);
+      box-shadow: 0 18px 35px rgba(159, 64, 93, 0.28);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+      animation: pulseButton 2.8s ease-in-out infinite;
+    }
+
+    .story-button::after {
+      content: "\2665";
+      font-size: 1rem;
+    }
+
+    .story-button:hover,
+    .story-button:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 44px rgba(159, 64, 93, 0.32);
+    }
+
+    .music-player {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .floating-hearts {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -4rem;
+      left: var(--left);
+      width: var(--size);
+      height: var(--size);
+      transform: rotate(45deg);
+      border-radius: 0.18rem;
+      background: rgba(217, 111, 134, 0.24);
+      animation: floatHeart var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      box-shadow: 0 0 26px rgba(217, 111, 134, 0.22);
+    }
+
+    .floating-hearts span::before,
+    .floating-hearts span::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: inherit;
+    }
+
+    .floating-hearts span::before {
+      left: -50%;
+    }
+
+    .floating-hearts span::after {
+      top: -50%;
+    }
+
+    .memory-stack {
+      display: grid;
+      gap: 1.6rem;
+      margin-top: 2.5rem;
+    }
+
+    .memory-card {
+      display: grid;
+      gap: 1.1rem;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 1.35rem;
+      background: var(--glass);
+      box-shadow: var(--small-shadow);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 16rem;
+      border: 1px solid rgba(198, 155, 87, 0.24);
+      border-radius: 1rem;
+      overflow: hidden;
+      color: rgba(75, 49, 55, 0.62);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05)),
+        radial-gradient(circle at 25% 20%, rgba(247, 200, 206, 0.75), transparent 32%),
+        radial-gradient(circle at 80% 78%, rgba(157, 170, 145, 0.42), transparent 30%),
+        linear-gradient(135deg, #fff6ef, #f1c6cf);
+    }
+
+    .photo-placeholder::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 0 40%, rgba(255, 255, 255, 0.42) 50%, transparent 60% 100%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 14px);
+      opacity: 0.72;
+    }
+
+    .photo-placeholder::after {
+      content: "\2665";
+      position: absolute;
+      right: 1rem;
+      bottom: 0.7rem;
+      color: rgba(159, 64, 93, 0.34);
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .photo-placeholder span {
+      position: relative;
+      z-index: 1;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: 999px;
+      background: rgba(255, 250, 245, 0.56);
+      backdrop-filter: blur(10px);
+    }
+
+    .memory-text {
+      align-self: center;
+      padding: 0.4rem 0.15rem 0.3rem;
+    }
+
+    .date {
+      display: inline-flex;
+      margin-bottom: 0.6rem;
+      color: var(--deep-rose);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .memory-text h3,
+    .reason-card h3,
+    .timeline-content h3 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .memory-text p,
+    .reason-card p,
+    .timeline-content p {
+      margin: 0.65rem 0 0;
+      color: var(--soft-ink);
+      font-size: 0.96rem;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 1.4rem;
+      margin-top: 2.6rem;
+      padding-left: 1rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0.4rem;
+      bottom: 0.4rem;
+      left: 1rem;
+      width: 2px;
+      background: linear-gradient(var(--gold), var(--rose), rgba(157, 170, 145, 0.7));
+      opacity: 0.75;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      gap: 1rem;
+      margin-left: 1.2rem;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 1.25rem;
+      background: rgba(255, 250, 245, 0.76);
+      box-shadow: var(--small-shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      top: 1.55rem;
+      left: -1.88rem;
+      width: 0.78rem;
+      height: 0.78rem;
+      border: 3px solid var(--ivory);
+      border-radius: 999px;
+      background: var(--rose);
+      box-shadow: 0 0 0 5px rgba(217, 111, 134, 0.18);
+    }
+
+    .timeline .photo-placeholder {
+      min-height: 10rem;
+      border-radius: 0.95rem;
+    }
+
+    .reasons-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.35rem;
+    }
+
+    .reason-card {
+      position: relative;
+      min-height: 12rem;
+      padding: 1.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 1.2rem;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(255, 246, 239, 0.5)),
+        radial-gradient(circle at 100% 0%, rgba(247, 200, 206, 0.5), transparent 42%);
+      box-shadow: var(--small-shadow);
+      overflow: hidden;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .reason-card::after {
+      content: "\2665";
+      position: absolute;
+      right: 1rem;
+      bottom: 0.5rem;
+      color: rgba(198, 155, 87, 0.22);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .reason-card:hover,
+    .reason-card:focus-within {
+      transform: translateY(-5px);
+      border-color: rgba(198, 155, 87, 0.42);
+      box-shadow: 0 20px 46px rgba(135, 77, 90, 0.2);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .gallery-card {
+      display: grid;
+      gap: 0.8rem;
+      padding: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      border-radius: 1.2rem;
+      background: rgba(255, 250, 245, 0.72);
+      box-shadow: var(--small-shadow);
+      overflow: hidden;
+    }
+
+    .gallery-card .photo-placeholder {
+      min-height: 14rem;
+      transition: transform 400ms ease;
+    }
+
+    .gallery-card:hover .photo-placeholder {
+      transform: scale(1.025);
+    }
+
+    .caption {
+      margin: 0;
+      padding: 0 0.25rem 0.25rem;
+      color: var(--soft-ink);
+      font-size: 0.92rem;
+    }
+
+    .letter-section {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+
+    .letter-paper {
+      position: relative;
+      margin-top: 2.4rem;
+      padding: clamp(1.4rem, 6vw, 3rem);
+      border: 1px solid rgba(198, 155, 87, 0.38);
+      border-radius: 1.1rem;
+      background:
+        linear-gradient(90deg, rgba(217, 111, 134, 0.11) 0 1px, transparent 1px 100%),
+        repeating-linear-gradient(#fffaf2 0 2.25rem, #f3d7d9 2.28rem 2.34rem);
+      background-size: 3.5rem 100%, 100% 2.34rem;
+      box-shadow: var(--shadow);
+      transform: rotate(-0.45deg);
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: -0.75rem;
+      z-index: -1;
+      border-radius: 1.3rem;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(247, 200, 206, 0.35)),
+        radial-gradient(circle at 0 100%, rgba(198, 155, 87, 0.24), transparent 42%);
+      box-shadow: 0 24px 70px rgba(131, 66, 82, 0.18);
+      transform: rotate(1.2deg);
+    }
+
+    .letter-paper h2 {
+      margin: 0 0 1rem;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3.4rem, 15vw, 6.25rem);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--deep-rose);
+    }
+
+    .letter-paper p {
+      margin: 0 0 1.1rem;
+      color: #5b4147;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.08rem, 4.8vw, 1.35rem);
+      line-height: 1.85;
+    }
+
+    .letter-paper .letter-placeholder {
+      display: block;
+      margin: 1.2rem 0;
+      padding: 1rem;
+      border: 1px dashed rgba(159, 64, 93, 0.28);
+      border-radius: 0.9rem;
+      color: rgba(75, 49, 55, 0.68);
+      background: rgba(255, 255, 255, 0.34);
+      font-family: "Poppins", Arial, sans-serif;
+      font-size: 0.94rem;
+    }
+
+    .ending {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 5rem 1.15rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .ending-card {
+      width: min(100%, 780px);
+      padding: clamp(1.35rem, 6vw, 3rem);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 1.7rem;
+      background: rgba(255, 250, 245, 0.72);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .ending h2 {
+      margin: 0 0 1.35rem;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.1rem, 10vw, 4.8rem);
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .thanks-list,
+    .always-list {
+      display: grid;
+      gap: 0.35rem;
+      margin: 1.6rem 0;
+      color: var(--soft-ink);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.05rem, 4.8vw, 1.45rem);
+    }
+
+    .always-list {
+      color: var(--deep-rose);
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.4rem, 13vw, 5.2rem);
+      line-height: 1.05;
+    }
+
+    .signature {
+      margin: 2rem 0 0;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    .signature strong {
+      display: block;
+      margin-top: 0.35rem;
+      color: var(--deep-rose);
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.3rem, 11vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .fade-in {
+      animation: softFade 0.9s ease both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 32%;
+    }
+
+    .delay-1 {
+      animation-delay: 120ms;
+    }
+
+    .delay-2 {
+      animation-delay: 240ms;
+    }
+
+    .delay-3 {
+      animation-delay: 360ms;
+    }
+
+    @supports not (animation-timeline: view()) {
+      .fade-in {
+        animation: softFade 0.9s ease both;
+      }
+    }
+
+    @media (min-width: 620px) {
+      section {
+        padding-inline: 1.6rem;
+      }
+
+      .reasons-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .timeline-item {
+        grid-template-columns: 0.85fr 1.15fr;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 820px) {
+      section {
+        padding-block: 6.5rem;
+      }
+
+      .hero::before {
+        inset: 1.5rem;
+        border-radius: 2.7rem;
+      }
+
+      .memory-card {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        padding: 1.15rem;
+      }
+
+      .memory-card:nth-child(even) .photo-placeholder {
+        order: 2;
+      }
+
+      .memory-text {
+        padding: 1.2rem;
+      }
+
+      .timeline {
+        padding-left: 50%;
+      }
+
+      .timeline::before {
+        left: 50%;
+      }
+
+      .timeline-item {
+        width: min(100%, 500px);
+        margin-left: 2rem;
+      }
+
+      .timeline-item:nth-child(even) {
+        margin-left: calc(-100% - 2rem);
+      }
+
+      .timeline-item:nth-child(even)::before {
+        left: auto;
+        right: -1.88rem;
+      }
+
+      .reasons-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .gallery-card:nth-child(4n + 1) {
+        grid-row: span 2;
+      }
+
+      .gallery-card:nth-child(4n + 1) .photo-placeholder {
+        min-height: 24rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+    }
+
+    @keyframes heroRise {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseButton {
+      0%,
+      100% {
+        box-shadow: 0 18px 35px rgba(159, 64, 93, 0.28);
+      }
+
+      50% {
+        box-shadow: 0 20px 48px rgba(217, 111, 134, 0.38);
+      }
+    }
+
+    @keyframes floatHeart {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(45deg) scale(0.85);
+      }
+
+      12% {
+        opacity: 0.75;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift), -112vh, 0) rotate(45deg) scale(1.2);
+      }
+    }
+
+    @keyframes glowDrift {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      to {
+        transform: translate3d(2rem, -1rem, 0) scale(1.12);
+      }
+    }
+
+    @keyframes softFade {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" id="top" aria-label="Opening love letter">
+      <div class="floating-hearts" aria-hidden="true">
+        <span style="--left: 8%; --size: 0.8rem; --duration: 11s; --delay: -1s; --drift: 2rem;"></span>
+        <span style="--left: 18%; --size: 1.1rem; --duration: 15s; --delay: -6s; --drift: -1rem;"></span>
+        <span style="--left: 32%; --size: 0.7rem; --duration: 12s; --delay: -3s; --drift: 3rem;"></span>
+        <span style="--left: 47%; --size: 1rem; --duration: 18s; --delay: -9s; --drift: -2rem;"></span>
+        <span style="--left: 64%; --size: 0.85rem; --duration: 13s; --delay: -4s; --drift: 1rem;"></span>
+        <span style="--left: 78%; --size: 1.25rem; --duration: 17s; --delay: -8s; --drift: -2.5rem;"></span>
+        <span style="--left: 90%; --size: 0.72rem; --duration: 14s; --delay: -2s; --drift: 1.8rem;"></span>
+      </div>
+
+      <div class="hero-content">
+        <h1>To my always... &#10084;</h1>
+        <p>If I could gather every smile you've given me, every laugh we've shared, every memory we've created, and every moment that made me fall in love with you...</p>
+        <p>it would look something like this.</p>
+        <a class="story-button" id="beginStory" href="#our-story">Begin Our Story</a>
+        <audio class="music-player" id="loveSong" loop preload="auto">
+          <source src="love.mp3" type="audio/mpeg">
+         
+        </audio>
+      </div>
+    </section>
+
+    <section id="our-story" aria-labelledby="story-title">
+      <div class="section-inner">
+        <p class="section-kicker">Our Story</p>
+        <h2 class="section-title" id="story-title">Little moments, forever kept.</h2>
+        <p class="section-copy">A soft place for the days, glances, laughter, and ordinary seconds that somehow became everything.</p>
+
+        <div class="memory-stack">
+          <article class="memory-card fade-in">
+            <img class="real-photo" src="1.png" alt="The day we met">
+            <div class="memory-text">
+              <span class="date">January 31, 2026</span>
+              <h3>The Day We Met</h3>
+              <p>The day my world quietly started changing.</p>
+            </div>
+          </article>
+
+          <article class="memory-card fade-in delay-1">
+            <img class="real-photo" src="2.jpg" alt="The day we met">
+            <div class="memory-text">
+              <span class="date">April 10, 2026</span>
+              <h3>The First Laugh</h3>
+              <p>That tiny moment when everything felt lighter because you were there.</p>
+            </div>
+          </article>
+
+          <article class="memory-card fade-in delay-2">
+            <img class="real-photo" src="14.jpg" alt="The day we met">
+            <div class="memory-text">
+              <span class="date">May 28, 2026</span>
+              <h3>Our Favorite Day</h3>
+              <p>A memory I replay when I want to feel close to you again.</p>
+            </div>
+          </article>
+
+          <article class="memory-card fade-in delay-3">
+            <img class="real-photo" src="5.jpg" alt="The day we met">
+            <div class="memory-text">
+              <span class="date">April 25, 2026</span>
+              <h3>The Moment I Knew</h3>
+              <p>Somewhere between your smile and your kindness, my heart found home.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="timeline-title">
+      <div class="section-inner">
+        <p class="section-kicker">Memory Timeline</p>
+        <h2 class="section-title" id="timeline-title">The path that led me to you.</h2>
+        <p class="section-copy">Every chapter has its own glow. These are the pages I never want to lose.</p>
+
+        <div class="timeline">
+          <article class="timeline-item fade-in">
+            <img class="real-photo" src="1.png" alt="The day we met">
+            <div class="timeline-content">
+              <span class="date">January 31, 2026</span>
+              <h3>First Meeting</h3>
+              <p>The beginning I did not know I would treasure this much.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item fade-in">
+            <img class="real-photo" src="19.jpg" alt="The day we met">
+            <div class="timeline-content">
+              <span class="date">February 1, 2026</span>
+              <h3>First Conversation</h3>
+              <p>The first words that made me want to hear a thousand more.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item fade-in">
+            <img class="real-photo" src="7.jpg" alt="The day we met">
+            <div class="timeline-content">
+              <span class="date">April 25, 2026</span>
+              <h3>First Date</h3>
+              <p>A day wrapped in nervous smiles, soft hope, and a little magic.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item fade-in">
+            <img class="real-photo" src="6.jpg" alt="The day we met">
+            <div class="timeline-content">
+              <span class="date">April 25, 2026</span>
+              <h3>First Adventure</h3>
+              <p>Proof that anywhere feels special when I get to go there with you.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item fade-in">
+            <img class="real-photo" src="14.jpg" alt="The day we met">
+            <div class="timeline-content">
+              <span class="date">May 28, 2026</span>
+              <h3>Favorite Memory</h3>
+              <p>The one that still makes me smile before I even finish remembering it.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item fade-in">
+            <img class="real-photo" src="9.jpg" alt="The day we met">
+            <div class="timeline-content">
+              <span class="date">May 13, 2026</span>
+              <h3>Special Milestone</h3>
+              <p>A reminder of how far we have come, and how much love we have carried.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="love-title">
+      <div class="section-inner">
+        <p class="section-kicker">Things I Love About You</p>
+        <h2 class="section-title" id="love-title">All the reasons, and still not enough.</h2>
+
+        <div class="reasons-grid">
+          <article class="reason-card fade-in">
+            <h3>Your smile.</h3>
+            <p>It has a way of making the room feel warmer.</p>
+          </article>
+
+          <article class="reason-card fade-in delay-1">
+            <h3>Your kindness.</h3>
+            <p>You make gentleness look effortless and strong.</p>
+          </article>
+
+          <article class="reason-card fade-in delay-2">
+            <h3>Your patience.</h3>
+            <p>You remind me that love can be steady, calm, and safe.</p>
+          </article>
+
+          <article class="reason-card fade-in">
+            <h3>Your magic.</h3>
+            <p>The way you make ordinary moments special.</p>
+          </article>
+
+          <article class="reason-card fade-in delay-1">
+            <h3>Your support.</h3>
+            <p>You believe in me in ways that help me believe too.</p>
+          </article>
+
+          <article class="reason-card fade-in delay-2">
+            <h3>Your heart.</h3>
+            <p>It is my favorite place to be understood.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="gallery-title">
+      <div class="section-inner">
+        <p class="section-kicker">Favorite Memories Gallery</p>
+        <h2 class="section-title" id="gallery-title">A gallery of us.</h2>
+        <p class="section-copy">Replace each placeholder with a photo, then keep the captions as tiny notes from the heart.</p>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card fade-in">
+            <img class="real-photo" src="16.jpg" alt="The day we met">
+            <figcaption class="caption">The smile I could never forget.</figcaption>
+          </figure>
+
+          <figure class="gallery-card fade-in delay-1">
+            <img class="real-photo" src="10.jpg" alt="The day we met">
+            <figcaption class="caption">A day that still feels golden.</figcaption>
+          </figure>
+
+          <figure class="gallery-card fade-in delay-2">
+            <img class="real-photo" src="11.jpg" alt="The day we met">
+            <figcaption class="caption">One of my favorite versions of us.</figcaption>
+          </figure>
+
+          <figure class="gallery-card fade-in">
+            <img class="real-photo" src="7.jpg" alt="The day we met">
+            <figcaption class="caption">A tiny forever hidden in a normal day.</figcaption>
+          </figure>
+
+          <figure class="gallery-card fade-in delay-1">
+            <img class="real-photo" src="14.jpg" alt="The day we met">
+            <figcaption class="caption">The kind of moment I wish I could bottle.</figcaption>
+          </figure>
+
+          <figure class="gallery-card fade-in delay-2">
+            <img class="real-photo" src="4.jpg" alt="The day we met">
+            <figcaption class="caption">You, making everything softer.</figcaption>
+          </figure>
+
+          <figure class="gallery-card fade-in">
+            <img class="real-photo" src="16.jpg" alt="The day we met">
+            <figcaption class="caption">A memory with your laugh still inside it.</figcaption>
+          </figure>
+
+          <figure class="gallery-card fade-in delay-1">
+            <img class="real-photo" src="17.jpg" alt="The day we met">
+            <figcaption class="caption">Another little reason I love our story.</figcaption>
+          </figure>
+
+          <figure class="gallery-card fade-in delay-2">
+            <img class="real-photo" src="15.jpg" alt="The day we met">
+            <figcaption class="caption">A piece of happiness with your name on it.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-section" aria-labelledby="letter-title">
+      <div class="section-inner">
+        <p class="section-kicker">From My Heart</p>
+        <div class="letter-paper fade-in">
+          <h2 id="letter-title">A Letter For You</h2>
+          <p>My love,</p>
+          <p>I want you to know that ever since the day we met, I've never been so happy.</p>
+          <p>Meeting you was one of the best things that ever happened to me,</p>
+          <p>and every moment we've shared together has become a memory that I will always treasure.</p>
+          <p> </p>
+          <p>Thank you for bringing so much joy, love, and comfort into my life.</p>
+          <p>Your smile brightens my days, and your presence makes even ordinary moments feel special.</p>
+          <p>Through every laugh, conversation, and memory we've created, I've grown to appreciate you more and more.</p>
+          <p> </p>
+          <p>No matter what happens, I want you to know how grateful I am to have you in my life</p>
+          <p>Thank you for loving me, supporting me, and making me feel truly happy.</p>
+          <p>I can't wait to spend more days by your side, </p>
+          <p>creating memories that will stay in our hearts and remind us of how deeply we love each other.</p>
+          <p> </p>
+          <p>Thank you for every memory, every lesson, every smile, and every moment we've shared.</p>
+          <p>You are one of the greatest blessings of my life.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ending" aria-label="Closing love note">
+      <div class="floating-hearts" aria-hidden="true">
+        <span style="--left: 12%; --size: 0.95rem; --duration: 12s; --delay: -2s; --drift: -1.6rem;"></span>
+        <span style="--left: 28%; --size: 0.7rem; --duration: 16s; --delay: -7s; --drift: 2rem;"></span>
+        <span style="--left: 56%; --size: 1.15rem; --duration: 18s; --delay: -4s; --drift: -2.4rem;"></span>
+        <span style="--left: 84%; --size: 0.8rem; --duration: 13s; --delay: -8s; --drift: 1.4rem;"></span>
+      </div>
+
+      <div class="ending-card fade-in">
+        <h2>Thank you for being part of my story.</h2>
+
+        <div class="thanks-list">
+          <span>Thank you for every memory.</span>
+          <span>Thank you for every laugh.</span>
+          <span>Thank you for every moment.</span>
+        </div>
+
+        <div class="always-list" aria-label="I love you today tomorrow always">
+          <span>I love you.</span>
+          <span>Today.</span>
+          <span>Tomorrow.</span>
+          <span>Always. &#10084;</span>
+        </div>
+
+        <p class="signature">Forever yours,<strong>Jeremy</strong></p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const beginStory = document.getElementById("beginStory");
+    const loveSong = document.getElementById("loveSong");
+
+    beginStory.addEventListener("click", () => {
+      loveSong.play().catch(() => {
+        loveSong.controls = true;
+        loveSong.classList.remove("music-player");
+      });
+    });
+  </script>
+</body>
+</html>
